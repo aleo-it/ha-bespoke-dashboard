@@ -83,18 +83,26 @@ references/
 
 ## Install
 
-**Claude Code.** Clone the repo into a skills folder: your personal one, for all projects, or
+**With the [skills CLI](https://github.com/vercel-labs/skills)**: one command that works for Claude
+Code, Cursor, Codex and other agents.
+
+```bash
+npx skills add aleo-it/ha-bespoke-dashboard
+```
+
+Options:
+- add `-g` to install for your user instead of the current project;
+- add `-a claude-code` (or another agent) to skip the agent prompt.
+
+**By hand (Claude Code).** Clone the repo into a skills folder: your personal one, or
 `.claude/skills/` inside a project.
 
 ```bash
-git clone https://github.com/<you>/ha-bespoke-dashboard ~/.claude/skills/ha-bespoke-dashboard
+git clone https://github.com/aleo-it/ha-bespoke-dashboard ~/.claude/skills/ha-bespoke-dashboard
 ```
 
 **Claude apps (claude.ai / desktop).** Zip the folder, or use a `.skill` release, and upload it in
 Settings › Capabilities › Skills.
-
-**Other coding agents.** Point the agent at `SKILL.md` and let it read the references when it needs
-them.
 
 Then ask something like *"make me a nice Home Assistant dashboard for my hallway tablet"*.
 
