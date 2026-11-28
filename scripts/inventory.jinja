@@ -1,0 +1,21 @@
+{#- Compact Home Assistant inventory for designing the panel.
+    Paste into Developer tools → Template, or pass to an MCP render_template tool.
+    Output stays small (HA's template output limit is ~16 KB): per area, only the
+    domains a dashboard controls; then counts, people, weather, alarm, climate, power, openings. -#}
+{%- set ctl = ['light','switch','cover','climate','media_player','camera','vacuum','fan','humidifier','lock','scene','script'] -%}
+floors: {{ floors() }}
+counts: {% for d in ['light','switch','sensor','binary_sensor','climate','cover','media_player','camera','vacuum','fan','lock','person','weather','alarm_control_panel','humidifier'] %}{{ d }}={{ states[d] | list | count }} {% endfor %}
+{% for a in areas() %}
+## {{ area_name(a) }} ({{ a }})
+{%- for e in area_entities(a) if e.split('.')[0] in ctl %} {{ e }}={{ states(e) }};{% endfor %}
+{%- for e in area_entities(a) if e.startswith('sensor.') and state_attr(e,'device_class') in ['temperature','humidity'] %} {{ e }}={{ states(e) }};{% endfor %}
+{%- endfor %}
+## people: {% for s in states.person %}{{ s.entity_id }}={{ s.state }}; {% endfor %}
+## weather: {% for s in states.weather %}{{ s.entity_id }}={{ s.state }}; {% endfor %}
+## alarm: {% for s in states.alarm_control_panel %}{{ s.entity_id }}={{ s.state }}; {% endfor %}
+## climate: {% for s in states.climate %}{{ s.entity_id }}={{ s.state }} cur={{ s.attributes.get('current_temperature') }}; {% endfor %}
+## power sensors (W): {{ states.sensor | selectattr('attributes.device_class','defined') | selectattr('attributes.device_class','eq','power') | map(attribute='entity_id') | list | count }}
+## openings: {% for s in states.binary_sensor if s.attributes.get('device_class') in ['door','window','opening'] %}{{ s.entity_id }}; {% endfor %}
+## cameras: {% for s in states.camera %}{{ s.entity_id }}={{ s.state }} [{{ device_attr(s.entity_id,'manufacturer') }}]; {% endfor %}
+## scenes/scripts: {% for s in states.scene %}{{ s.entity_id }}; {% endfor %}{% for s in states.script %}{{ s.entity_id }}; {% endfor %}
+## kiosk (Fully Kiosk): {{ integration_entities('fully_kiosk') | list }}

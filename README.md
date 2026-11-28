@@ -1,0 +1,131 @@
+# home-dashboard-skill
+
+An agent skill for building a custom, **non-Lovelace Home Assistant dashboard** for a wall or hallway
+tablet, and deploying it.
+
+The result is a full-screen Home Assistant **custom panel**: one web component with no build step.
+It keeps HA's login, live state and services, and the design is not limited to cards.
+
+- **Look:** liquid glass in a Nord palette, with automatic day and night themes from `sun.sun`.
+- **Layout:** status rail, a live floor plan in the middle, a room drawer and a scene bar.
+
+The panel is a cleaned-up, generic version of one built and refined on a real wall tablet. The
+references collect what that build taught.
+
+## What the agent does with it
+
+1. **Asks four questions:**
+   - which device will show the dashboard;
+   - what floor plan you have (a render, a quick draft, or none);
+   - which extras you want;
+   - how it can reach HA's `/config`.
+2. **Discovers your home.** It reads entities, areas and the current dashboards through an HA MCP
+   server, the API or a browser.
+3. **Proposes 2–3 visual concepts** using your real rooms, and iterates with you on the look.
+4. **Builds the panel from the template.** It edits only the config block and applies the device
+   profile.
+5. **Deploys it.** Files go to `/config/www`, a `panel_custom` entry goes into `configuration.yaml`,
+   the config is checked, and the agent asks before restarting HA. If you want, it also sets the
+   kiosk's start URL.
+6. **Verifies it** on the real device, without pressing real controls.
+
+## Features of the panel template
+
+- Floor plan, in either form:
+  - an image plan with simulated lighting: warm light pools per lamp, clipped to each room;
+  - a CSS 3D plan.
+- Rooms open from the plan in a drawer:
+  - lights, covers, climate and plug-in lamps;
+  - long-press opens HA's more-info dialog.
+- A status rail with people, weather, open windows, hazards and the alarm. Arming takes a double
+  tap.
+- A consumption detail view that sums all power sensors.
+- A camera grid with live streams, for RTSP and Reolink cameras.
+- An Immich photo screensaver that pulls an album through HA's Immich integration. Photos that
+  don't fill the screen get glassy side fills, and the screensaver closes on the first touch.
+- A keep-awake mode for Android kiosks served over plain http.
+- A lite mode for old tablets, selected automatically.
+- HA's sidebar is hidden, and a ☰ button opens it.
+- Redraws are gated by a watch list, and a cache-busting loader means a reload is enough after each
+  deploy.
+
+## Repository layout
+
+```
+SKILL.md                      workflow the agent follows (entry point)
+assets/
+  panel/home-panel.js         the panel web component: edit DEFAULT_CONFIG only
+  panel/home-loader.js        cache-busting loader referenced by panel_custom
+  presets/galaxy-tab-a-9.7.yaml   field-tested panel_custom config for that tablet
+  example-house.json          sample room description for the floor-plan drafter
+scripts/
+  inventory.jinja             compact HA inventory (paste into a template renderer)
+  draft_plan.py               rooms in metres → plan.svg + aligned panel config (levels 1–3)
+  make_plan_images.py         top-down render → day, night and lit plan images
+  make_awake_video.sh         tiny blank looping video for keep-awake (needs ffmpeg)
+references/
+  design.md                   visual language, tablet layout, floor plan, typography
+  deployment.md               /config access, panel_custom, restart, kiosk start URL
+  immich.md                   Immich API key, integration, album screensaver
+  cameras.md                  RTSP / Reolink, live streams inside a custom panel
+  floorplan-draft.md          from a quick draft to an enhanced plan or a real render
+  pitfalls.md                 real bugs and their fixes
+  devices/                    device profiles + template for new ones
+```
+
+## Install
+
+**Claude Code.** Clone the repo into a skills folder: your personal one, for all projects, or
+`.claude/skills/` inside a project.
+
+```bash
+git clone https://github.com/<you>/home-dashboard-skill ~/.claude/skills/home-dashboard-skill
+```
+
+**Claude apps (claude.ai / desktop).** Zip the folder, or use a `.skill` release, and upload it in
+Settings › Capabilities › Skills.
+
+**Other coding agents.** Point the agent at `SKILL.md` and let it read the references when it needs
+them.
+
+Then ask something like *"make me a nice Home Assistant dashboard for my hallway tablet"*.
+
+## Requirements
+
+- Home Assistant with access to `/config`, through Samba, SSH or a file editor add-on, or by copying
+  files by hand.
+- Optional:
+  - an HA MCP server, or a long-lived token, for discovery;
+  - Python 3 with Pillow and numpy, for `make_plan_images.py`;
+  - ffmpeg, for the keep-awake clip;
+  - Node, for `node --check`.
+- For the screensaver: Immich, plus HA's Immich integration.
+- For kiosk control: Fully Kiosk Browser, plus HA's Fully Kiosk integration.
+
+## Device profiles
+
+| Device | Status |
+|---|---|
+| Samsung Galaxy Tab A 9.7 (SM-T550/T555), Fully Kiosk | Field-tested; ready preset |
+| iPad, Fire HD, recent Android, Companion-app displays | Notes only. Not field-tested |
+
+After testing on a new device, add a profile with the template in `references/devices/README.md`.
+Contributions are welcome.
+
+## Safety notes
+
+The skill tells the agent to:
+- ask before restarting Home Assistant;
+- never enter API keys or passwords: you create the Immich key and add the integration yourself;
+- never toggle real lights, covers, locks or the alarm to test visuals.
+
+## Status
+
+The template is used daily on a Galaxy Tab A 9.7. Not verified:
+- other devices;
+- the CSS 3D plan on slow hardware;
+- live camera streams on every camera brand.
+
+## License
+
+MIT — see [LICENSE](LICENSE).

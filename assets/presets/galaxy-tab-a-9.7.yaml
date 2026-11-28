@@ -1,0 +1,27 @@
+# Preset for Samsung Galaxy Tab A 9.7 (SM-T550/SM-T555) running Fully Kiosk.
+# Merge into configuration.yaml (only one panel_custom: key may exist), then restart HA once.
+panel_custom:
+  - name: home-panel
+    url_path: home
+    sidebar_title: Home
+    sidebar_icon: mdi:home-variant
+    module_url: /local/home-panel/home-loader.js?v=1
+    config:
+      performance: lite        # Snapdragon 410 / Adreno 306: no live blur, fewer animations
+      blur: 0
+      plan3d: false            # image plan + light pools instead of the CSS 3D plan
+      sheetMode: drawer        # room panel slides over the plan → plan ~2× bigger at 1024×768
+      keepAwake: true          # Android sleeps after ~1 min over http (no Wake Lock API)
+      hideSidebar: true
+      idleResetSeconds: 120
+      screensaver:
+        enabled: true
+        idleMinutes: 3
+        intervalSeconds: 20
+        nightDim: 0.6
+        # album: "Dashboard"   # exact Immich album name (HA Immich integration required)
+
+# Then, from HA (Fully Kiosk integration), make it the tablet's start page:
+#   action: fully_kiosk.set_config
+#   data: { device_id: <tablet>, key: startURL, value: "http://<ha-ip>:8123/home" }
+# and turn off Fully's own screensaver.
