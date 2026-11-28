@@ -1,16 +1,24 @@
-# home-dashboard-skill
+# ha-bespoke-dashboard
 
-An agent skill for building a custom, **non-Lovelace Home Assistant dashboard** for a wall or hallway
-tablet, and deploying it.
+**Not a theme, not a card pack, nothing to install and configure.** This is an agent skill that
+designs and builds a Home Assistant dashboard **made to measure for one home**: your devices, your
+rooms, your floor plan, your wall tablet, your habits.
 
-The result is a full-screen Home Assistant **custom panel**: one web component with no build step.
-It keeps HA's login, live state and services, and the design is not limited to cards.
+The agent looks at what you actually have, proposes concepts with your real rooms and values,
+iterates on the look with you, then writes and deploys the dashboard. Two homes using this skill
+should end up with two different dashboards.
 
-- **Look:** liquid glass in a Nord palette, with automatic day and night themes from `sun.sun`.
-- **Layout:** status rail, a live floor plan in the middle, a room drawer and a scene bar.
+What it produces is a full-screen Home Assistant **custom panel**: one web component with no build
+step and no Lovelace cards. It keeps HA's login, live state and services, so the design has no
+limits.
 
-The panel is a cleaned-up, generic version of one built and refined on a real wall tablet. The
-references collect what that build taught.
+The bundled panel is a **starting point, not the product**. It is a working, generic version of a
+dashboard built and refined on a real wall tablet. It shows one direction:
+- liquid glass in a Nord palette, with day and night themes from `sun.sun`;
+- a status rail, a live floor plan, a room drawer and a scene bar.
+
+The agent reshapes it around your home, and changes the style entirely if you want something else.
+The references collect what that first build taught.
 
 ## What the agent does with it
 
@@ -29,7 +37,7 @@ references collect what that build taught.
    kiosk's start URL.
 6. **Verifies it** on the real device, without pressing real controls.
 
-## Features of the panel template
+## What the starting template already handles
 
 - Floor plan, in either form:
   - an image plan with simulated lighting: warm light pools per lamp, clipped to each room;
@@ -79,7 +87,7 @@ references/
 `.claude/skills/` inside a project.
 
 ```bash
-git clone https://github.com/<you>/home-dashboard-skill ~/.claude/skills/home-dashboard-skill
+git clone https://github.com/<you>/ha-bespoke-dashboard ~/.claude/skills/ha-bespoke-dashboard
 ```
 
 **Claude apps (claude.ai / desktop).** Zip the folder, or use a `.skill` release, and upload it in

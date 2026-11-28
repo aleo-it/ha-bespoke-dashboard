@@ -1,14 +1,19 @@
 ---
-name: home-dashboard-skill
-description: Build and deploy a custom, non-Lovelace Home Assistant dashboard for a wall tablet — a full-screen custom panel (panel_custom web component) with a liquid-glass Nord look, live floor plan with simulated room lighting, room drawer, scenes, cameras (RTSP/Reolink), Immich photo screensaver, keep-awake and a lite mode for old Android kiosks (Fully Kiosk). Includes device profiles (field-tested Samsung Galaxy Tab A 9.7 preset), a floor-plan path from a quick drafted SVG to an enhanced plan or a real render, and step-by-step deployment. Use this whenever someone wants a "cool"/custom/modern Home Assistant dashboard, a wall or hallway tablet panel, a floor-plan dashboard, a kiosk view, an Immich slideshow screensaver for HA, or asks to move away from Lovelace cards — even if they only say "make my HA dashboard nicer for the tablet".
+name: ha-bespoke-dashboard
+description: Design, build and deploy a bespoke Home Assistant dashboard made to measure for one home — nothing prepackaged; the agent studies the real devices, rooms, floor plan and tablet, proposes concepts and builds a full-screen custom panel (panel_custom web component) starting from a field-tested template (liquid-glass Nord look, live floor plan with simulated room lighting, room drawer, scenes, cameras (RTSP/Reolink), Immich photo screensaver, keep-awake and a lite mode for old Android kiosks with Fully Kiosk) that it reshapes for that home. Includes device profiles (field-tested Samsung Galaxy Tab A 9.7 preset), a floor-plan path from a quick drafted SVG to an enhanced plan or a real render, and step-by-step deployment. Use this whenever someone wants a "cool"/custom/modern Home Assistant dashboard, a wall or hallway tablet panel, a floor-plan dashboard, a kiosk view, an Immich slideshow screensaver for HA, or asks to move away from Lovelace cards — even if they only say "make my HA dashboard nicer for the tablet".
 ---
 
-# Glass tablet dashboard for Home Assistant
+# Bespoke Home Assistant dashboard
 
 A single-file web component, registered as a Home Assistant **custom panel**, gives full design freedom
 (no card limits) while keeping HA's login, live state and services. Templates in `assets/panel/` are a
 working, generic version of a panel built and refined with a real household; `references/` holds what
 was learned the hard way.
+
+The template is a starting point, not the deliverable. Every dashboard made with this skill is made to
+measure: built around this home's real devices, rooms, floor plan, tablet and daily use. Rename,
+remove, restyle or add sections freely. If the user wants a different look, change the look; keep only
+the plumbing that solved real problems (loader, keep-awake, lite mode, watch-list redraws).
 
 Work in phases and show the user something at each one — design choices here are personal (fonts,
 transparency, layout were all changed after seeing them), so short feedback loops beat big reveals.
